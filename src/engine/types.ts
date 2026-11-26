@@ -347,7 +347,8 @@ export interface OllamaChatRequest {
   options?: OllamaOptions;
   stream?: boolean;
   keep_alive?: string | number;
-  /** Ollama "think" flag (newer servers); we also support the `<|think|>` token */
+  /** Ollama "think" flag (newer servers); we also support the `<|think|>` token.
+   *  OllamaClient.chat sends `false` when omitted — Ollama's own default is ON. */
   think?: boolean;
   /** "json" or a JSON Schema object — Ollama constrains decoding to match */
   format?: string | Record<string, unknown>;

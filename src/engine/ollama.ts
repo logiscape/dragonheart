@@ -44,7 +44,10 @@ export class OllamaClient {
       if (typeof chunk.prompt_eval_count === "number") promptEvalCount = chunk.prompt_eval_count;
       if (chunk.done_reason) doneReason = chunk.done_reason;
     };
-    await this.transport.chatStream(req, onChunk, opts);
+    // Ollama turns thinking ON by default for capable models (Gemma 4 included)
+    // when `think` is omitted. Default it OFF so utility calls never pay for
+    // hidden reasoning; only a character's explicit opt-in sets it true.
+    await this.transport.chatStream({ ...req, think: req.think ?? false }, onChunk, opts);
 
     return { content, thinking, evalCount, promptEvalCount, doneReason };
   }
